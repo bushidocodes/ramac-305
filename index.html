@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23101216' width='32' height='32'/%3E%3Ccircle fill='%23a89078' cx='16' cy='16' r='10'/%3E%3C/svg%3E" />
+    <title>IBM 350 Disk Storage — RAMAC</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view"></canvas>
+      <div id="vignette"></div>
+      <header id="title" hidden>
+        <p class="eyebrow" id="title-kicker"></p>
+        <p class="model" id="title-headline"></p>
+        <p class="sub" id="title-sub"></p>
+      </header>
+      <div id="endcard" hidden>
+        <p class="eyebrow">IBM 350 · 1956</p>
+        <h2>This is random access.</h2>
+      </div>
+      <p id="caption" hidden></p>
+      <aside id="panel" hidden>
+        <p class="eyebrow">File address</p>
+        <p id="addr" class="addr">25000</p>
+        <p id="phase" class="phase"></p>
+        <ol id="math">
+          <li data-key="arm"><span>Arm</span><b>—</b></li>
+          <li data-key="wait"><span>Wait</span><b>—</b></li>
+          <li data-key="read"><span>Read</span><b>—</b></li>
+          <li data-key="total" class="sum"><span>Record</span><b>—</b></li>
+        </ol>
+        <p class="legend"><i class="seek"></i>Arm <i class="wait"></i>Wait <i class="read"></i>Read</p>
+        <canvas id="chart"></canvas>
+        <div class="totals">
+          <div><span>Disk</span><b id="disk-total">0 s</b></div>
+          <div><span>Tape</span><b id="tape-total">0 s</b></div>
+        </div>
+        <p class="note">IBM 727. Each record is scanned from the start of the reel.</p>
+      </aside>
+      <footer id="controls">
+        <div class="row">
+          <button id="run" type="button">Run</button>
+          <button id="step" type="button">Step</button>
+          <button id="pause" type="button">Pause</button>
+          <button id="reset" type="button">Reset</button>
+          <label>Speed
+            <select id="speed">
+              <option value="0.25">¼×</option>
+              <option value="1" selected>1×</option>
+              <option value="4">4×</option>
+              <option value="20">20×</option>
+            </select>
+          </label>
+          <label>Job
+            <select id="workload">
+              <option value="inventory">Random inventory</option>
+              <option value="sequential">Next record</option>
+              <option value="worst">Worst-case seek</option>
+              <option value="same-track">Same track</option>
+            </select>
+          </label>
+          <label>Seed <input id="seed" type="number" min="1" max="999999" value="1956" /></label>
+          <button id="sound" type="button" aria-pressed="false">Sound off</button>
+        </div>
+        <p id="blurb"></p>
+      </footer>
+      <p id="fallback" hidden>This demo needs WebGL to draw the disk file.</p>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
